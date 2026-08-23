@@ -15,6 +15,7 @@ The service also accepts `?token=$T` and `Authorization: Bearer $T`.
 ## Endpoints
 
 ```sh
+curl "http://HOST:8123/health"
 curl "http://HOST:8123/b?t=$T"
 curl -X POST "http://HOST:8123/b?t=$T"
 curl -X POST "http://HOST:8123/b?t=$T&n=before-nether"
@@ -24,6 +25,14 @@ curl -X POST "http://HOST:8123/r/before-nether?t=$T&restart=0"
 curl -X POST "http://HOST:8123/s/start?t=$T"
 curl -X POST "http://HOST:8123/s/stop?t=$T"
 curl -X POST "http://HOST:8123/s/restart?t=$T"
+```
+
+`GET /health` is an unauthenticated liveness check. It returns HTTP 200 when
+`mcbackupd` is accepting HTTP requests and does not report the Minecraft
+server's process state:
+
+```json
+{ "ok": true }
 ```
 
 ## Response shapes

@@ -54,6 +54,12 @@ PORT=8123
 T='your-token'
 ```
 
+Check that the API service is accepting requests (no token required):
+
+```sh
+curl "http://$HOST:$PORT/health"
+```
+
 List backups and server status, ordered oldest to newest:
 
 ```sh

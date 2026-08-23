@@ -378,6 +378,14 @@ class Handler(BaseHTTPRequestHandler):
     def _serve(self, method: str) -> None:
         try:
             path, query = self._path_query()
+
+            # Health checks must be usable by infrastructure that does not have
+            # an API token. This only confirms that mcbackupd can serve HTTP;
+            # it intentionally does not report Minecraft's process state.
+            if method == "GET" and path == "/health":
+                self._json(200, {"ok": True})
+                return
+
             user = self._require_user(query)
 
             if method == "GET" and path in ("", "/", "/b"):

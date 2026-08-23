@@ -106,6 +106,22 @@ class ServiceTests(unittest.TestCase):
             httpd.server_close()
             thread.join(timeout=5)
 
+    def test_health_check_does_not_require_token(self) -> None:
+        Handler.service = self.service
+        httpd = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        thread.start()
+        url = f"http://127.0.0.1:{httpd.server_port}/health"
+        try:
+            with urllib.request.urlopen(url, timeout=5) as resp:
+                self.assertEqual(resp.status, 200)
+                payload = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(payload, {"ok": True})
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
+            thread.join(timeout=5)
+
 
 if __name__ == "__main__":
     unittest.main()
